@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-primary: #080b14;
+  --color-bg-secondary: #101522;
+  --color-accent-purple: #9061ff;
+  --color-accent-blue: #398bff;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a8b8;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-brand), var(--font-space), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #080b14;
+    color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080b14;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(144, 97, 255, 0.35);
+    color: #ffffff;
+  }
+}
+
+.rynex-gradient-text {
+  background: linear-gradient(115deg, #c8b6ff 0%, #9061ff 38%, #398bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rynex-glass {
+  background: rgba(16, 21, 34, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.rynex-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 34s linear infinite;
+}
